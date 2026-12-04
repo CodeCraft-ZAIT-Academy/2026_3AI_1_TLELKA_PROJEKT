@@ -1,0 +1,22 @@
+
+<nav class="navbar">
+  <a class="logo" routerLink="/">
+    <span class="logo-icon">🚲</span>
+    <span>MyBike</span>
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Domov
+    </a>
+
+    <a routerLink="/configurator" routerLinkActive="active">
+      Konfigurátor
+    </a>
+
+    <a routerLink="/saved-bikes" routerLinkActive="active">
+      Moje bicykle
+    </a>
+  </div>
+</nav>
