@@ -1,6 +1,5 @@
-//export interface BikeConfiguration {}
 
-/* @req P2 – model kompletnej konfigurácie bicykla */
+/* @req P2 – model konfigurácie bicykla */
 
 export interface BikeConfiguration {
   id: string;

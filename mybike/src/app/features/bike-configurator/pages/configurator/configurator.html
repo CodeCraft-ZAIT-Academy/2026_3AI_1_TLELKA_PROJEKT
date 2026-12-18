@@ -1,0 +1,132 @@
+
+<main class="configurator-page">
+
+  <div class="page-header">
+
+    <div>
+      <p class="step-label">KROK 1 Z 11</p>
+      <h1>Vyber si rám</h1>
+      <p class="description">
+        Základ každého bicykla. Vyber rám, na ktorom postavíme
+        tvoju vlastnú konfiguráciu.
+      </p>
+    </div>
+
+    <a routerLink="/" class="back-link">
+      ← Späť na domov
+    </a>
+
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill"></div>
+  </div>
+
+  <div class="configurator-layout">
+
+    <section class="frames-section">
+
+      <div class="section-header">
+        <div>
+          <h2>Dostupné rámy</h2>
+          <p>{{ frameCount() }} rámov v ponuke</p>
+        </div>
+
+        <mat-form-field appearance="outline" class="sort-field">
+          <mat-label>Zoradiť podľa ceny</mat-label>
+
+          <mat-select
+            [value]="sortOrder()"
+            (selectionChange)="onSortChanged($event.value)">
+
+            <mat-option value="default">Predvolené</mat-option>
+            <mat-option value="ascending">Od najlacnejšieho</mat-option>
+            <mat-option value="descending">Od najdrahšieho</mat-option>
+
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <app-frame-filter
+        (filterChanged)="onFilterChanged($event)">
+      </app-frame-filter>
+
+      @if (frames.length > 0) {
+
+        <div class="frames-grid">
+
+          @for (frame of filteredFrames(); track frame.id) {
+
+            <app-frame-card
+              [frame]="frame"
+              [selected]="isSelected(frame)"
+              (frameSelected)="selectFrame($event)">
+            </app-frame-card>
+
+          } @empty {
+
+            <div class="empty-results">
+              <h3>Nenašli sa žiadne rámy</h3>
+              <p>Skús zmeniť zvolený filter.</p>
+            </div>
+
+          }
+
+        </div>
+
+      } @else {
+
+        <div class="empty-results">
+          <h3>Momentálne nemáme žiadne rámy.</h3>
+        </div>
+
+      }
+
+    </section>
+
+    <aside class="summary-section">
+
+      <app-configurator-summary></app-configurator-summary>
+
+      <div class="next-step">
+
+        @if (configurator.selectedFrame()) {
+
+          <p class="ready">
+            Rám je vybraný. Môžeš pokračovať.
+          </p>
+
+          <button
+            mat-flat-button
+            color="primary"
+            class="next-button"
+            disabled>
+            Ďalší krok – vidlica
+          </button>
+
+          <p class="coming-soon">
+            Výber vidlice vytvoríme v ďalšej etape.
+          </p>
+
+        } @else {
+
+          <p class="waiting">
+            Najskôr si vyber rám bicykla.
+          </p>
+
+          <button
+            mat-flat-button
+            class="next-button"
+            disabled>
+            Pokračovať
+          </button>
+
+        }
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</main>

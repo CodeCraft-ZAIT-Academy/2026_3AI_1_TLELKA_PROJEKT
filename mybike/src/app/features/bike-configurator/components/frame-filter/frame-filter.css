@@ -1,0 +1,29 @@
+
+.filter-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  background: #111827;
+  padding: 20px;
+  border: 1px solid #293344;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+h3 {
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+p {
+  color: #9ca3af;
+  margin: 0;
+  font-size: 13px;
+}
+
+mat-form-field {
+  width: 230px;
+  margin-bottom: -20px;
+}

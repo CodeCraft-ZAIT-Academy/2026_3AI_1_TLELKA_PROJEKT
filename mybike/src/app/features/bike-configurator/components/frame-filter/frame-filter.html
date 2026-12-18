@@ -1,0 +1,24 @@
+
+<div class="filter-container">
+
+  <div>
+    <h3>Typ rámu</h3>
+    <p>Vyber kategóriu rámu, ktorú chceš zobraziť.</p>
+  </div>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Kategória rámu</mat-label>
+
+    <mat-select
+      [value]="selectedFilter"
+      (selectionChange)="onFilterChange($event.value)">
+
+      <mat-option value="all">Všetky rámy</mat-option>
+      <mat-option value="full">Celoodpružené</mat-option>
+      <mat-option value="hardtail">Hardtail</mat-option>
+      <mat-option value="gravel">Gravel</mat-option>
+
+    </mat-select>
+  </mat-form-field>
+
+</div>

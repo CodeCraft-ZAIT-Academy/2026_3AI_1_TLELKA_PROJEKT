@@ -1,0 +1,46 @@
+
+<mat-card class="summary-card">
+
+  <mat-card-content>
+
+    <h2>Tvoja konfigurácia</h2>
+
+    @if (configurator.selectedFrame(); as frame) {
+
+      <div class="selected-frame">
+        <span class="label">Vybraný rám</span>
+        <strong>{{ frame.name }}</strong>
+        <span class="frame-price">
+          {{ frame.price | currency:'EUR':'symbol':'1.0-0':'sk-SK' }}
+        </span>
+      </div>
+
+      <button
+        mat-button
+        color="warn"
+        (click)="clearSelection()">
+        Zrušiť výber rámu
+      </button>
+
+    } @else {
+
+      <p class="empty">
+        Zatiaľ si nevybral žiadny rám.
+      </p>
+
+    }
+
+    <div class="total">
+      <span>Celková cena</span>
+      <strong>
+        {{ configurator.totalPrice() | currency:'EUR':'symbol':'1.0-0':'sk-SK' }}
+      </strong>
+    </div>
+
+    <p class="notice">
+      Cena zatiaľ zahŕňa iba vybraný rám.
+    </p>
+
+  </mat-card-content>
+
+</mat-card>

@@ -1,0 +1,91 @@
+
+<mat-card
+  class="frame-card"
+  [class.selected]="selected()"
+  appearance="outlined">
+
+  <div class="image-container">
+    <img
+      mat-card-image
+      [src]="frame().imageUrl"
+      [alt]="frame().name">
+
+    @if (selected()) {
+      <span class="selected-label">
+        Vybraný rám
+      </span>
+    }
+  </div>
+
+  <mat-card-content>
+    <p class="brand">{{ frame().brand }}</p>
+
+    <h2>{{ frame().name }}</h2>
+
+    <div class="properties">
+
+      <div class="property">
+        <span>Typ rámu</span>
+
+        @switch (frame().frameType) {
+          @case ('full') {
+            <strong>Celoodpružený</strong>
+          }
+          @case ('hardtail') {
+            <strong>Hardtail</strong>
+          }
+          @case ('gravel') {
+            <strong>Gravel</strong>
+          }
+          @default {
+            <strong>Neznámy typ</strong>
+          }
+        }
+      </div>
+
+      <div class="property">
+        <span>Materiál</span>
+        <strong>{{ frame().material === 'carbon' ? 'Karbon' : 'Hliník' }}</strong>
+      </div>
+
+      <div class="property">
+        <span>Veľkosť kolies</span>
+        <strong>{{ frame().wheelSize }}"</strong>
+      </div>
+
+      <div class="property">
+        <span>Zameranie</span>
+        <strong>{{ frame().focus }}</strong>
+      </div>
+
+      <div class="property">
+        <span>Priemer sedlovky</span>
+        <strong>{{ frame().seatpostDiameter }} mm</strong>
+      </div>
+
+      <div class="property">
+        <span>Predvolený predstavec</span>
+        <strong>{{ frame().defaultStemLength }} mm</strong>
+      </div>
+
+    </div>
+
+    <div class="price">
+      {{ frame().price | currency:'EUR':'symbol':'1.0-0':'sk-SK' }}
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button
+      mat-flat-button
+      color="primary"
+      class="select-button"
+      [class.chosen]="selected()"
+      (click)="selectFrame()">
+
+      {{ selected() ? 'Vybraný rám' : 'Vybrať rám' }}
+
+    </button>
+  </mat-card-actions>
+
+</mat-card>
